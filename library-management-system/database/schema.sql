@@ -1,0 +1,6 @@
+CREATE DATABASE IF NOT EXISTS library_db; USE library_db;
+CREATE TABLE books(id BIGINT PRIMARY KEY AUTO_INCREMENT,title VARCHAR(200) NOT NULL,author VARCHAR(150) NOT NULL,isbn VARCHAR(30) UNIQUE NOT NULL,category VARCHAR(80) NOT NULL,total_copies INT NOT NULL,available_copies INT NOT NULL,CHECK(total_copies>=0),CHECK(available_copies BETWEEN 0 AND total_copies));
+CREATE TABLE members(id BIGINT PRIMARY KEY AUTO_INCREMENT,name VARCHAR(150) NOT NULL,email VARCHAR(180) UNIQUE NOT NULL,phone VARCHAR(30) NOT NULL);
+CREATE TABLE loans(id BIGINT PRIMARY KEY AUTO_INCREMENT,book_id BIGINT NOT NULL,member_id BIGINT NOT NULL,issue_date DATE NOT NULL,due_date DATE NOT NULL,return_date DATE,status VARCHAR(20) NOT NULL,FOREIGN KEY(book_id) REFERENCES books(id),FOREIGN KEY(member_id) REFERENCES members(id));
+CREATE INDEX idx_books_title ON books(title); CREATE INDEX idx_loans_status_due ON loans(status,due_date);
+INSERT INTO books(title,author,isbn,category,total_copies,available_copies) VALUES('Clean Code','Robert C. Martin','9780132350884','Programming',5,5),('The Alchemist','Paulo Coelho','9780061122415','Fiction',3,3),('Database System Concepts','Abraham Silberschatz','9780078022159','Database',4,4);
